@@ -1,6 +1,6 @@
 # docker-latex
 
-The LaTeX build image `mroynard/latex-maker` (Docker Hub): Ubuntu with `texlive-full`, biber, pandoc,
+The LaTeX build image `mroynard/latex-maker` (Docker Hub): Ubuntu 26.04 LTS with `texlive-full`, biber, pandoc,
 Ghostscript, Inkscape, pdftk and Pygments. CI publishes `:latest` from `master`; a pull request only
 builds it.
 

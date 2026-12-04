@@ -1,4 +1,6 @@
-FROM ubuntu:latest
+# Pinned to an LTS: a new Ubuntu brings a new TeX Live, which changes how documents render (moderncv 2.4
+# did), so moving the base is a reviewed change, not a side effect of an unrelated commit.
+FROM ubuntu:26.04
 
 ARG DEBIAN_FRONTEND=noninteractive
 ENV TZ=Europe/Paris
