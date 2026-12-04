@@ -14,6 +14,10 @@ RUN apt-get update -y && apt-get upgrade -y && apt-get install -y \
   python3 python3-pygments pandoc \
   && apt-get autoclean -y && apt-get autoremove -y && apt-get clean -y && rm -rf /var/lib/apt/lists/*
 
+# Fail the build, not the documents, when a base bump drops or renames a tool they call.
+RUN pdflatex --version && biber --version && latexmk -v && pandoc --version && pdftk --version \
+  && pygmentize -V && gs --version && inkscape --version >/dev/null
+
 WORKDIR /workspace
 
 CMD ["/bin/bash"]
