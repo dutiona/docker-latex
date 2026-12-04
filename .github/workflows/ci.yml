@@ -9,6 +9,11 @@ on:
     branches:
     - master
 
+# Two quick pushes to master must not let the older build publish :latest last.
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
 jobs:
   docker:
     runs-on: ubuntu-latest
@@ -30,4 +35,5 @@ jobs:
         with:
           # A pull request only builds: the image is published from master.
           push: ${{ github.event_name == 'push' }}
-          tags: mroynard/latex-maker:latest
+          # texlive-2025 follows the Ubuntu pin in the Dockerfile: rename it when the pin moves.
+          tags: mroynard/latex-maker:latest,mroynard/latex-maker:texlive-2025
